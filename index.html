@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c140e">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>TOADBREW — Elements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1797027356">
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <!-- Шапка экрана команды -->
+  <header id="topbar" class="topbar">
+    <div class="logo"><div class="logo-a">T<span class="flask-o">⚗</span>ADBREW</div><div class="logo-b">ELEMENTS</div></div>
+    <button id="btn-help" class="chip">How to play</button>
+  </header>
+
+  <!-- TEAM: три жабы = три элемента, в бой идут две -->
+  <section id="team" class="screen meta">
+    <div class="sec-head"><div class="plaque">PICK 2 FROGS</div><div class="counter"><span id="pick-n">2</span> / 2</div></div>
+    <div id="roster" class="roster"></div>
+    <div class="order-hint">Your first pick moves first</div>
+    <div class="panel-box">
+      <div class="box-head">ELEMENTS REACT</div>
+      <div id="reactions" class="reactions"></div>
+    </div>
+    <button id="btn-battle" class="battle-btn"><span>⚔</span> BATTLE</button>
+  </section>
+
+  <!-- Бой: арена, две точки действий жабы, которая сейчас ходит, кнопка зарядки и конец хода -->
+  <div id="hud" class="hidden">
+    <div class="bottom">
+      <div class="apbar" id="apbar"></div>
+      <div class="actbar">
+        <button id="btn-menu" class="gear" aria-label="Menu">⚙</button>
+        <button id="btn-charge" class="charge">CHARGE</button>
+        <button id="btn-end" class="endturn">END TURN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="banner" class="banner"></div>
+
+  <!-- Победа / поражение -->
+  <section id="result" class="screen hidden">
+    <div class="res-title" id="res-title">VICTORY</div>
+    <div class="res-teams">
+      <div class="res-team mine"><div class="rt-h">⚔ YOUR TEAM</div><div class="rt-f" id="res-0"></div></div>
+      <div class="res-team enemy"><div class="rt-h">⚔ ENEMY TEAM</div><div class="rt-f" id="res-1"></div></div>
+    </div>
+    <div class="res-sub" id="res-sub"></div>
+    <button id="btn-continue" class="big-btn">⚔ CONTINUE</button>
+    <button id="btn-rematch" class="chip">Rematch</button>
+  </section>
+
+  <section id="menu" class="modal hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <button id="m-resume" class="big-btn">Resume</button>
+      <button id="m-speed" class="chip wide">Animation speed: x1</button>
+      <button id="m-help" class="chip wide">How to play</button>
+      <button id="m-quit" class="chip wide danger">Quit match</button>
+    </div>
+  </section>
+
+  <section id="help" class="modal hidden">
+    <div class="panel help">
+      <h2>How to play</h2>
+      <p><b>You play frogs. They charge with elements. Elements react with each other.</b></p>
+      <p><b>Turn.</b> Frogs move one at a time: yours, the enemy's, yours, the enemy's. The frog whose turn it is has <b>2 actions</b> (the gold dots). An action is a <b>jump</b> or a <b>charge</b>, in any order: charge then jump, jump then charge, or jump twice.</p>
+      <p><b>Jump.</b> Drag back from a frog, aim, release. Landing on an enemy deals small damage and knocks it back.</p>
+      <p><b>Charge.</b> The frog glows with its element; its next jump carries it: <b style="color:#ff7a5a">FIRE</b> hits harder and burns · <b style="color:#7ac0ff">WATER</b> knocks far away · <b style="color:#9be06a">ACID</b> damages every turn. A charged landing leaves a puddle that hurts only your enemies. The charge stays on the frog until it jumps, even on a later turn: three lights circle a charged frog.</p>
+      <p><b>Healing.</b> A puddle of your frog's own element heals it: jump into it when hurt and the frog soaks the puddle up. Damage numbers are <b style="color:#ff4a3d">red</b>, healing is <b style="color:#5dff7a">green</b>.</p>
+      <p><b>Reactions.</b> Hit a frog or a puddle that already carries another element: <b style="color:#ff7a5a">FIRE</b> + <b style="color:#9be06a">ACID</b> = EXPLOSION · <b style="color:#ff7a5a">FIRE</b> + <b style="color:#7ac0ff">WATER</b> = STEAM · <b style="color:#7ac0ff">WATER</b> + <b style="color:#9be06a">ACID</b> = CORROSION. Sitting in a puddle of another element? Press CHARGE and it reacts right there — everyone around is hit, not you.</p>
+      <p><b>Arena.</b> Pillars block jumps and can be broken. Barrels spill their element when hit. From high ground you jump farther and hit harder; getting knocked off hurts.</p>
+      <button id="h-close" class="big-btn">Got it</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/config.js?v=1797027356"></script>
+<script src="js/sim.js?v=1797027356"></script>
+<script src="js/ai.js?v=1797027356"></script>
+<script src="js/render.js?v=1797027356"></script>
+<script src="js/main.js?v=1797027356"></script>
+</body>
+</html>
